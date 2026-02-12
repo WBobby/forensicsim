@@ -62,27 +62,35 @@ def parse_db(
             if obj_store_name in TEAMS_DB_OBJECT_STORES or filter_db_results is False:
                 obj_store = db[obj_store_name]
                 records_per_object_store = 0
-                for record in obj_store.iterate_records():
-                    # skip empty records
-                    if not hasattr(record, "value") or record.value is None:
-                        continue
-                    # skip records without file origin
-                    if not hasattr(record, "origin_file") or record.origin_file is None:
-                        continue
-                    records_per_object_store += 1
-                    # TODO: Fix None values
-                    state = None
-                    seq = None
-                    extracted_values.append({
-                        "key": record.key.raw_key,
-                        "value": record.value,
-                        "origin_file": record.origin_file,
-                        "store": obj_store_name,
-                        "state": state,
-                        "seq": seq,
-                    })
+                skipped_records = 0
+                try:
+                    for record in obj_store.iterate_records():
+                        try:
+                            # skip empty records
+                            if not hasattr(record, "value") or record.value is None:
+                                continue
+                            # skip records without file origin
+                            if not hasattr(record, "origin_file") or record.origin_file is None:
+                                continue
+                            records_per_object_store += 1
+                            # TODO: Fix None values
+                            state = None
+                            seq = None
+                            extracted_values.append({
+                                "key": record.key.raw_key,
+                                "value": record.value,
+                                "origin_file": record.origin_file,
+                                "store": obj_store_name,
+                                "state": state,
+                                "seq": seq,
+                            })
+                        except (ValueError, KeyError, TypeError) as e:
+                            skipped_records += 1
+                            continue
+                except (ValueError, KeyError, TypeError) as e:
+                    print(f"Warning: Error iterating records in {obj_store_name}: {e}")
                 print(
-                    f"{obj_store_name} {db.name} (Records: {records_per_object_store})"
+                    f"{obj_store_name} {db.name} (Records: {records_per_object_store}, Skipped: {skipped_records})"
                 )
     return extracted_values
 

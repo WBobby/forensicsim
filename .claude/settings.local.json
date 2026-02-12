@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pyinstaller:*)",
+      "Bash(C:UsersyanywangDocuments2026venvScriptspyinstaller.exe \"main.spec\")",
+      "Bash(cmd /c \"C:\\\\Users\\\\yanywang\\\\Documents\\\\2026\\\\venv\\\\Scripts\\\\pyinstaller.exe main.spec\")",
+      "Bash(cmd /c \"C:\\\\Users\\\\yanywang\\\\Documents\\\\2026\\\\venv\\\\Scripts\\\\activate && pyinstaller main.spec 2>&1\")",
+      "Bash(powershell -Command:*)",
+      "Bash(cmd /c \"dir /s /b C:\\\\Users\\\\yanywang\\\\AppData\\\\*indexeddb.leveldb 2>nul | findstr -i teams\")",
+      "Bash(cmd /c \"dir /s /b /ad C:\\\\Users\\\\yanywang\\\\AppData\\\\Local\\\\*EBWebView* 2>nul\")",
+      "Bash(cmd /c \"type C:\\\\Users\\\\yanywang\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-yanywang-Documents-2026-bb-forensicsim\\\\tasks\\\\bd77685.output\")"
+    ]
+  }
+}

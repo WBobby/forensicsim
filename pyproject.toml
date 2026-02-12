@@ -8,7 +8,7 @@ name = "forensicsim"
 description = "A forensic open-source parser module for Autopsy that allows extracting the messages, comments, posts, contacts, calendar entries and reactions from a Microsoft Teams IndexedDB LevelDB database."
 readme = "README.md"
 license = {file = "LICENSE.md"}
-requires-python = ">=3.12"
+requires-python = ">=3.9"
 authors = [
     { name = "Alexander Bilz", email = "github@alexbilz.com" },
     { name = "Markus Bilz", email = "github@markusbilz.com" }
